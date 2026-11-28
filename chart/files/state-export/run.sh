@@ -7,9 +7,10 @@ METRICS=${STATE_EXPORT_METRICS:-/work/metrics.prom}
 METRICS_PORT=${STATE_EXPORT_METRICS_PORT:-9464}
 mkdir -p "$HOME"
 
-# ssh rejects keys readable by others; the secret volume can't be owned by uid 1000.
+# ssh rejects keys readable by others (the secret volume can't be owned by uid 1000)
+# or missing their final newline, which pasting the key can drop.
 if [[ -n ${STATE_EXPORT_KEY_SOURCE:-} ]]; then
-  install -m 600 "$STATE_EXPORT_KEY_SOURCE" "$STATE_EXPORT_KEY" ||
+  (umask 077 && awk 1 "$STATE_EXPORT_KEY_SOURCE" >"$STATE_EXPORT_KEY") ||
     echo "could not install deploy key" >&2
 fi
 
