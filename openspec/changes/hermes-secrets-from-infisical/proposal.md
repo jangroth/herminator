@@ -36,4 +36,4 @@ None.
 - `chart/values.yaml` (new `infisical` block, removed ciphertext values), `chart/Chart.yaml` version, `chart/tests/`.
 - `README.md` (human steps: values in Infisical, cutover, verify), `CHANGELOG.md`.
 - Live system: the cutover is the merge, because homekube-apps tracks `HEAD`. Values must be in Infisical first. Hermes restarts at least once.
-- homekube-apps follow-up: remove `agentVault.encryptedHttpsProxy` from `wave-03-apps/hermes.yaml`, logged in both repos.
+- homekube-apps follow-up: remove `agentVault.encryptedHttpsProxy` from `wave-03-apps/hermes.yaml`, logged in this repo's `CHANGELOG.md` (homekube's changelog is archived; its record is the merged PR).

@@ -11,6 +11,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Entries
 - **Operational** — manual interventions, recoveries, one-off ops actions
 - **Decisions** — links to `DECISIONS.md` entries created on this day
 
+## 2026-11-29
+
+### Changed
+
+- `chart/`: Hermes's secrets come from Infisical instead of sealed-secrets ([`hermes-secrets-from-infisical`](openspec/changes/hermes-secrets-from-infisical/), homekube#126 (Hermes's secrets from Infisical)). InfisicalSecrets `hermes-secrets` (project `hermes` root) and `hermes-agent-vault` (folder `/agent-vault`) replace the two SealedSecrets, with service account `infisical-auth` bound to `system:auth-delegator`. The Agent Vault block is on when `agentVault.caCert` is set; `checksum/agent-vault` covers the CA only, and value changes restart Hermes through `secrets.infisical.com/auto-reload`. `TS_AUTHKEY` is optional. **Breaking values:** `sealedSecret.*` and `agentVault.encryptedHttpsProxy` are removed; `infisical.*` is added. Chart bumped to 0.2.0.
+- `chart/tests/agent-vault-render.sh` checks what the off state guarantees instead of diffing against `origin/main` (#28 (agent-vault-render.sh fails on any chart change)); `chart/tests/secrets-render.sh` covers the InfisicalSecrets.
+
 ## 2026-11-09
 
 ### Changed

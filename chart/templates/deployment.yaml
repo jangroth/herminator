@@ -5,6 +5,8 @@ metadata:
   namespace: {{ .Values.namespace }}
   labels:
     app.kubernetes.io/name: hermes
+  annotations:
+    secrets.infisical.com/auto-reload: "true"
 spec:
   replicas: 1
   # RWO Longhorn volume: RollingUpdate deadlocks waiting for the old pod to release
@@ -18,9 +20,10 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: hermes
-      {{- if .Values.agentVault.encryptedHttpsProxy }}
+      {{- with .Values.agentVault.caCert }}
       annotations:
-        checksum/agent-vault: {{ print .Values.agentVault.encryptedHttpsProxy (required "agentVault.caCert must be set with agentVault.encryptedHttpsProxy" .Values.agentVault.caCert) | sha256sum }}
+        # Value changes restart through auto-reload; the CA arrives via the ConfigMap.
+        checksum/agent-vault: {{ sha256sum . }}
       {{- end }}
     spec:
       serviceAccountName: hermes
@@ -141,7 +144,7 @@ spec:
               value: /etc/ssl/certs/homekube-bundle/ca-bundle.crt
             - name: REQUESTS_CA_BUNDLE
               value: /etc/ssl/certs/homekube-bundle/ca-bundle.crt
-            {{- if .Values.agentVault.encryptedHttpsProxy }}
+            {{- if .Values.agentVault.caCert }}
             # hermes container only: the other containers run no agent code.
             - name: HTTPS_PROXY
               valueFrom:
@@ -215,11 +218,13 @@ spec:
               add:
                 - NET_ADMIN
           env:
+            # Only a first join reads it; with saved state the sidecar starts without it.
             - name: TS_AUTHKEY
               valueFrom:
                 secretKeyRef:
                   name: hermes-secrets
                   key: TS_AUTHKEY
+                  optional: true
             - name: TS_KUBE_SECRET
               value: {{ .Values.tailscale.stateSecretName }}
             - name: TS_HOSTNAME
