@@ -1,0 +1,24 @@
+# Only the operator uses this service account's token; Hermes runs as `hermes`.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: infisical-auth
+  namespace: {{ .Values.namespace }}
+  labels:
+    app.kubernetes.io/name: hermes
+---
+# Infisical Kubernetes Auth reviews the client's own token.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hermes-infisical-auth
+  labels:
+    app.kubernetes.io/name: hermes
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:auth-delegator
+subjects:
+  - kind: ServiceAccount
+    name: infisical-auth
+    namespace: {{ .Values.namespace }}
