@@ -15,9 +15,9 @@
 
 ## 3. Cutover (human, with the agent checking)
 
-- [ ] 3.1 The user enters the four new values in Infisical and adds the new deploy key to `herminator-state`. Verify with `infisical export` or the UI that `/` holds exactly `API_SERVER_KEY`, `TS_AUTHKEY`, `STATE_EXPORT_SSH_KEY` and `/agent-vault` holds `HTTPS_PROXY`.
-- [ ] 3.2 After merge, verify: both InfisicalSecrets `READY True`; Secrets `hermes-secrets` and `hermes-agent-vault` exist and are owned by them (else apply the homekube#132 workaround); the pod is Running with all containers ready; a state export succeeds; Hermes hands a task to a workspace; `curl` from `hermes` through the proxy shows issuer `CN=Infisical Agent Vault Proxy`; Hermes's identity is denied when it targets another project.
-- [ ] 3.3 Remove the old deploy key from `herminator-state` and revoke the old Tailscale auth key and Agent Vault session. Verify the next state export still succeeds.
+- [x] 3.1 The user enters the four new values in Infisical and adds the new deploy key to `herminator-state`. Verify with `infisical export` or the UI that `/` holds exactly `API_SERVER_KEY`, `TS_AUTHKEY`, `STATE_EXPORT_SSH_KEY` and `/agent-vault` holds `HTTPS_PROXY`.
+- [x] 3.2 After merge, verify: both InfisicalSecrets `READY True`; Secrets `hermes-secrets` and `hermes-agent-vault` exist and are owned by them (else apply the homekube#132 workaround); the pod is Running with all containers ready; a state export succeeds; Hermes hands a task to a workspace; `curl` from `hermes` through the proxy shows issuer `CN=Infisical Agent Vault Proxy`; Hermes's identity is denied when it targets another project.
+- [x] 3.3 Remove the old deploy key from `herminator-state` and revoke the old Tailscale auth key and Agent Vault session. Verify the next state export still succeeds.
 
 ## Workflow follow-up
 
