@@ -2,6 +2,22 @@
 
 Newest decision first. Captures **why**. See `CHANGELOG.md` for **what was done**.
 
+## 013 — Scripts Hermes writes for its own cron jobs stay on the volume, not in the chart (2026-11-29)
+
+**Decision:** The `package-manifest-watchdog` script stays at `/opt/data/scripts/package_manifest_watchdog.py`, owned by Hermes and versioned only through the state export to `herminator-state`. The fix for #36 (package manifest watchdog reports image-bump packages as drift) was made in place on the volume. This repo holds the expected behaviour as a spec (`package-drift-detection`), not the script. This is the default for other scripts Hermes writes for its own cron jobs. Spec and design: `openspec/changes/rebaseline-on-image-change/`.
+
+**Rationale:**
+- Hermes wrote the job and its script, and can keep adapting them. A read-only ConfigMap mount from `chart/files/` would take that away, and the chart would own one of Hermes's cron jobs.
+- Hermes is a learning deployment, so reproducing the script on a fresh volume isn't worth the extra machinery.
+- The export already gives history (`scripts/` and `package-manifest/` are on the allowlist), and the spec gives something to check a later Hermes edit against.
+
+**Trade-offs accepted:**
+- No PR review and no `chart/tests` coverage for the script; it was tested by hand in the pod against a temp copy of `package-manifest/`.
+- Hermes can overwrite the fix, which only shows up as a diff in `herminator-state`.
+- A lost volume loses the script along with everything else on it. The Longhorn backup is the recovery path, as for the rest of `/opt/data`.
+
+---
+
 ## 012 — Image versions are pinned in homekube-apps and bumped by Renovate, not floated on `latest` (2026-10-21)
 
 **Decision:** The Hermes and Tailscale image tags are pinned in the `homekube-apps` `hermes` Application (`helm.valuesObject`), tracked there by a Renovate regex custom manager restricted to plain `vX.Y.Z` tags. The chart no longer carries a default: `image.tag` and `tailscale.tag` are `required`, so rendering without the override fails. Spec and design: `openspec/changes/pin-hermes-image-via-renovate/`.
