@@ -34,7 +34,7 @@
 
 ## 4. Rollout check
 
-- [ ] 4.1 After the next 02:00 UTC run, verify that `/opt/data/cron/output/d5cfc8fed5fc/` holds a silent run (`Status: silent`), and that the next state export committed the new script and README to `herminator-state`.
+- [x] 4.1 After the next 02:00 UTC run, verify that `/opt/data/cron/output/d5cfc8fed5fc/` holds a silent run (`Status: silent`), and that the next state export committed the new script and README to `herminator-state`. Done early: `hermes cron run d5cfc8fed5fc` ran it through the scheduler at 2026-11-29 04:33 UTC, silent (`2026-11-29_04-33-34.md`). `herminator-state` `02f5c74` (05:04 UTC) has the script, its backup, the README and the baseline.
 
 ## Workflow follow-up
 
