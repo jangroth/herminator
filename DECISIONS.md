@@ -4,7 +4,7 @@ Newest decision first. Captures **why**. See `CHANGELOG.md` for **what was done*
 
 ## 013 — Scripts Hermes writes for its own cron jobs stay on the volume, not in the chart (2026-11-29)
 
-**Decision:** The `package-manifest-watchdog` script stays at `/opt/data/scripts/package_manifest_watchdog.py`, owned by Hermes and versioned only through the state export to `herminator-state`. The fix for #36 (package manifest watchdog reports image-bump packages as drift) was made in place on the volume. This repo holds the expected behaviour as a spec (`package-drift-detection`), not the script. This is the default for other scripts Hermes writes for its own cron jobs. Spec and design: `openspec/changes/rebaseline-on-image-change/`.
+**Decision:** The `package-manifest-watchdog` script stays at `/opt/data/scripts/package_manifest_watchdog.py`, owned by Hermes and versioned only through the state export to `herminator-state`. The fix for #36 (package manifest watchdog reports image-bump packages as drift) was made in place on the volume. This repo holds the expected behaviour as a spec (`package-drift-detection`), not the script. This is the default for other scripts Hermes writes for its own cron jobs. Spec and design: `openspec/changes/archive/2026-12-01-rebaseline-on-image-change/`.
 
 **Rationale:**
 - Hermes wrote the job and its script, and can keep adapting them. A read-only ConfigMap mount from `chart/files/` would take that away, and the chart would own one of Hermes's cron jobs.
