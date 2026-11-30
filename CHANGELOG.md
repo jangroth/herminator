@@ -11,6 +11,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Entries
 - **Operational** — manual interventions, recoveries, one-off ops actions
 - **Decisions** — links to `DECISIONS.md` entries created on this day
 
+## 2026-12-01
+
+### Added
+
+- `openspec/specs/package-drift-detection/`: from archiving [`rebaseline-on-image-change`](openspec/changes/archive/2026-12-01-rebaseline-on-image-change/). The watchdog reports drift against the baseline for the running image. On a Hermes version change it retakes the image-provided domains, keeps the old baseline and reports the change once. Only installed apt packages count. Closes #36 (package manifest watchdog reports image-bump packages as drift).
+
 ## 2026-11-29
 
 ### Changed
@@ -20,6 +26,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Entries
 - `chart/tests/agent-vault-render.sh` checks what the off state guarantees instead of diffing against `origin/main` (#28 (agent-vault-render.sh fails on any chart change)); `chart/tests/secrets-render.sh` covers the InfisicalSecrets.
 - Archived `hermes-secrets-from-infisical` after the verified cutover; `openspec/specs/credential-brokering` now keys the block on `agentVault.caCert`, sources the proxy URL from Infisical and restarts Hermes on an Infisical rotation.
 - homekube-apps#170 (Drop Hermes's sealed Agent Vault session): `wave-03-apps/hermes.yaml` no longer sets `agentVault.encryptedHttpsProxy`, which the chart has ignored since 0.2.0; `agentVault.caCert` is the only Agent Vault value left. No restart (`checksum/agent-vault` unchanged).
+- `package-manifest-watchdog` (on the Hermes volume, `/opt/data/scripts/package_manifest_watchdog.py`): when `hermes --version` differs from `baseline.json` `meta.hermes_version`, the watchdog saves the old baseline as `baseline.<old-version>.json`, retakes `apt` and `npm_global`, keeps `python_pm_env` and `pm_tools`, and reports the image change once instead of as drift. The apt inventory counts only installed packages. The previous script is kept as `package_manifest_watchdog.py.bak-2026-11-29`. `package-manifest/README.md` documents the per-image baseline. No chart change. OpenSpec change [`rebaseline-on-image-change`](openspec/changes/archive/2026-12-01-rebaseline-on-image-change/), #36 (package manifest watchdog reports image-bump packages as drift).
+
+### Operational
+
+- Retook the package-manifest baseline by hand for the `v0.23.4` image (homekube-apps `06d70fc`, Renovate). From 25 Nov the watchdog had reported `tmux`, `libevent-core-2.1-7t64` and `libjemalloc2`, which ship in the new image, as drift every day. The `v0.22.2` baseline is kept as `baseline.v0.22.2.json`. Then set `meta.hermes_version: v0.23.4` on the new baseline and dropped `image_digest`, so the changed watchdog doesn't rebaseline again.
+
+### Decisions
+
+- [013](DECISIONS.md): scripts Hermes writes for its own cron jobs stay on the volume, not in the chart.
 
 ## 2026-11-09
 
