@@ -116,21 +116,21 @@ stateExport:
   # Globs over top-level names; "*" also matches a leading ".".
   ignore:
     - reason: credentials and tokens
-      patterns: [.env, auth.json, shared, pairing]
+      patterns: [.env, auth.json, shared, pairing, log_hash_salt]
     - reason: CLI input history; may hold pasted secrets
-      patterns: [.hermes_history]
+      patterns: [.hermes_history, tui-pending-inputs]
     - reason: conversation transcripts and runtime databases
       patterns: [sessions, "*.db", "*.db-*"]
     - reason: process coordination
       patterns: ["*.lock", "*.pid", "*.sock"]
     - reason: regenerable caches
-      patterns: ["*cache*"]
+      patterns: ["*cache*", .npm]
     - reason: logs, including kanban task-run logs and workspaces
       patterns: [logs, "*.log", kanban]
     - reason: installed tools and packages; package-manifest documents them
       patterns: [home, .local, lazy-packages, bin, installs]
     - reason: runtime state
-      patterns: [state, runtime, pending, pending_messages, telemetry, plugin-update-checks, plugin-data, gateway_state.json, channel_directory.json, spawn-ledger.json, "telegram_update_receipts_*", install_id, tui-theme-boot.json, .scratch_tip_shown, .skills_prompt_snapshot.json, .clean_shutdown]
+      patterns: [state, runtime, pending, gateway, pending_messages, telemetry, plugin-update-checks, plugin-data, gateway_state.json, channel_directory.json, spawn-ledger.json, "telegram_update_receipts_*", install_id, tui-theme-boot.json, .scratch_tip_shown, .skills_prompt_snapshot.json, .clean_shutdown]
     - reason: copies of exported files; git history covers them
       patterns: [backups, .curator_backups]
     - reason: generated binary images

@@ -11,6 +11,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Entries
 - **Operational** — manual interventions, recoveries, one-off ops actions
 - **Decisions** — links to `DECISIONS.md` entries created on this day
 
+## 2026-12-09
+
+### Changed
+
+- `chart/`: the state export ignores the four `/opt/data` entries it had listed as unclassified. `log_hash_salt`, the secret salt Hermes hashes identifiers in logs with, joins credentials and tokens; `tui-pending-inputs`, the TUI's journal of unprocessed input, joins the CLI input history; `gateway`, which holds only the restart-loop guard's timestamps, joins runtime state; `.npm`, npm's debug logs and update-check marker, joins regenerable caches. Chart bumped to 0.2.2.
+
 ## 2026-12-01
 
 ### Added
