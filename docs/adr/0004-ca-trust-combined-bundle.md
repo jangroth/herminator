@@ -1,6 +1,6 @@
 # Python TLS clients trust a combined CA bundle, Node gets homekube-ca alone
 
-`SSL_CERT_FILE` and `REQUESTS_CA_BUNDLE` replace the system trust store rather than extend it, so pointing them at `homekube-ca` alone broke every public HTTPS call (Telegram, #2). A `build-ca-bundle` init container concatenates the image's system bundle with `homekube-ca` (and the Agent Vault CA when set), and both variables point at that. `NODE_EXTRA_CA_CERTS` is additive, so it gets only the extra CAs. Hermes has no native custom-CA setting.
+`SSL_CERT_FILE` and `REQUESTS_CA_BUNDLE` replace the system trust store rather than extend it, so pointing them at `homekube-ca` alone broke every public HTTPS call (Telegram, #2 (Telegram CA failure)). A `build-ca-bundle` init container concatenates the image's system bundle with `homekube-ca` (and the Agent Vault CA when set), and both variables point at that. `NODE_EXTRA_CA_CERTS` is additive, so it gets only the extra CAs. Hermes has no native custom-CA setting.
 
 ## Considered Options
 
