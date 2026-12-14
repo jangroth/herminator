@@ -18,13 +18,13 @@ dashboard:
 oidc:
   issuer: https://pi0.taild13083.ts.net/dex
   # hermes's self-hosted OIDC is a public PKCE client — no client secret exists in
-  # this flow (corrects Spec 001's Decision 4 assumption; see DECISIONS.md). The Dex
+  # this flow (ADR-0001 (dashboard auth via Dex behind nginx)). The Dex
   # static client must be registered `public: true`, no `secret:` field.
   clientId: hermes
 
 # homekube's internal CA (ClusterIssuer/homekube-ca). Public cert, not a secret.
 # hermes's OIDC discovery/token exchange against Dex needs to trust this to avoid
-# x509 errors (Spec 001, Constraint C) — same problem/fix as Homepage's ArgoCD widget.
+# x509 errors (ADR-0004 (combined CA bundle)) — same problem/fix as Homepage's ArgoCD widget.
 # Source: `kubectl get secret homekube-ca-secret -n cert-manager -o jsonpath='{.data.ca\.crt}' | base64 -d`
 caCert: |
   -----BEGIN CERTIFICATE-----
@@ -40,7 +40,7 @@ caCert: |
 
 aperture:
   baseUrl: http://ai.taild13083.ts.net/v1
-  # Aperture's tailnet IP, pinned via hostAliases (Constraint A — the tailscale
+  # Aperture's tailnet IP, pinned via hostAliases (ADR-0003 (Aperture via Tailscale sidecar): the tailscale
   # sidecar shares pod routes but not /etc/resolv.conf, so this name doesn't
   # resolve in-pod). `tailscale status` on the `ai` device.
   tailnetIp: 100.126.29.31
@@ -78,7 +78,7 @@ agentVault:
     - localhost
     - 127.0.0.1
 
-# Read-only export of allowlisted Hermes state to a private repo (openspec state-export).
+# Read-only export of allowlisted Hermes state to a private repo (ADR-0008 (state-export sidecar)).
 stateExport:
   remote: git@github.com:jangroth/herminator-state.git
   branch: main

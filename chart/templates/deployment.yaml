@@ -28,7 +28,7 @@ spec:
     spec:
       serviceAccountName: hermes
       # Aperture's MagicDNS name doesn't resolve in-pod — the tailscale sidecar
-      # shares pod routes/tailscale0 but not /etc/resolv.conf (Constraint A).
+      # shares pod routes/tailscale0 but not /etc/resolv.conf (ADR-0003 (Aperture via Tailscale sidecar)).
       hostAliases:
         - ip: {{ .Values.aperture.tailnetIp }}
           hostnames:
@@ -37,7 +37,7 @@ spec:
       initContainers:
         # Combined CA bundle (system store + homekube-ca) for Python-side TLS
         # clients (SSL_CERT_FILE/REQUESTS_CA_BUNDLE fully override rather than
-        # extend — see Constraint C comment below and DECISIONS.md #010).
+        # extend; see ADR-0004 (combined CA bundle)).
         - name: build-ca-bundle
           image: "{{ .Values.image.repository }}:{{ required "image.tag must be set (pinned in homekube-apps)" .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
@@ -113,8 +113,8 @@ spec:
               value: "1000"
             - name: HERMES_DASHBOARD
               value: "1"
-            # Non-loopback bind engages the Dex OAuth gate (Decision 001); nginx
-            # remains the only externally exposed front door (Constraint B).
+            # Non-loopback bind engages the Dex OAuth gate; nginx
+            # remains the only externally exposed front door (ADR-0001 (dashboard auth via Dex behind nginx)).
             - name: HERMES_DASHBOARD_HOST
               value: "0.0.0.0"
             - name: HERMES_DASHBOARD_PORT
@@ -130,14 +130,14 @@ spec:
                 secretKeyRef:
                   name: hermes-secrets
                   key: API_SERVER_KEY
-            # CA trust for the OIDC back-channel to Dex (Constraint C). The three
+            # CA trust for the OIDC back-channel to Dex (ADR-0004 (combined CA bundle)). The three
             # vars are NOT equivalent: NODE_EXTRA_CA_CERTS extends Node's trust
             # store, but SSL_CERT_FILE/REQUESTS_CA_BUNDLE fully *replace* the
             # Python-side default (dropping the system CA store), which broke
-            # every non-Dex Python-backed egress (e.g. Telegram, issue #2).
+            # every non-Dex Python-backed egress (e.g. Telegram, #2 (Telegram CA failure)).
             # Those two point at a combined bundle instead; NODE_EXTRA_CA_CERTS
             # gets only homekube-ca (plus the Agent Vault CA) since it only adds
-            # to what's already trusted. See DECISIONS.md #010.
+            # to what's already trusted.
             - name: NODE_EXTRA_CA_CERTS
               value: {{ if .Values.agentVault.caCert }}/etc/ssl/certs/homekube-bundle/node-extra.crt{{ else }}/etc/ssl/certs/homekube/homekube-ca.crt{{ end }}
             - name: SSL_CERT_FILE

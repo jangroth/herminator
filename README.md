@@ -4,7 +4,7 @@ Packaging and deploying [Hermes Agent](https://hermes-agent.nousresearch.com/) (
 
 ## Status
 
-Deployed to homekube via ArgoCD. Image versions are pinned in `homekube-apps` and bumped by Renovate ([DECISIONS.md #012](DECISIONS.md)). Hermes' readable runtime state is exported hourly to the private repo [`jangroth/herminator-state`](https://github.com/jangroth/herminator-state), whose README lists what is [exported, ignored and unclassified](https://github.com/jangroth/herminator-state#exported), and an alert goes to Telegram if no export has succeeded for 12 hours. With `agentVault.caCert` set, Hermes's outbound HTTPS goes through homekube's Infisical Agent Vault proxy, which attaches the real API credentials, so the pod holds only a revocable session token ([homekube spec 010](https://github.com/jangroth/homekube/blob/main/docs/archive/specs/010-agent-vault-hermes.md)). Hermes's secrets come from Infisical, synced by the Infisical operator ([homekube ADR-0011 (Infisical is the secret store)](https://github.com/jangroth/homekube/blob/main/docs/adr/0011-infisical-secret-store.md)).
+Deployed to homekube via ArgoCD. Image versions are pinned in `homekube-apps` and bumped by Renovate ([ADR-0007 (image pins in homekube-apps)](docs/adr/0007-image-pins-in-homekube-apps.md)). Hermes' readable runtime state is exported hourly to the private repo [`jangroth/herminator-state`](https://github.com/jangroth/herminator-state), whose README lists what is [exported, ignored and unclassified](https://github.com/jangroth/herminator-state#exported), and an alert goes to Telegram if no export has succeeded for 12 hours. With `agentVault.caCert` set, Hermes's outbound HTTPS goes through homekube's Infisical Agent Vault proxy, which attaches the real API credentials, so the pod holds only a revocable session token ([homekube spec 010](https://github.com/jangroth/homekube/blob/main/docs/archive/specs/010-agent-vault-hermes.md)). Hermes's secrets come from Infisical, synced by the Infisical operator ([homekube ADR-0011 (Infisical is the secret store)](https://github.com/jangroth/homekube/blob/main/docs/adr/0011-infisical-secret-store.md)).
 
 ## Secrets in Infisical (human step)
 
@@ -57,11 +57,11 @@ One-time, homekube#126 (Hermes's secrets from Infisical). homekube-apps tracks t
 ## Layout
 
 - `chart/` — Helm chart for hermes-agent (this repo's deliverable)
-- `openspec/` — [OpenSpec](https://github.com/Fission-AI/OpenSpec) capability specs (`specs/`) and in-flight changes (`changes/`)
-- `docs/specs/` — legacy pre-OpenSpec specs
+- `docs/adr/` — architecture decision records
+- `docs/agents/` — how the Matt Pocock skills use this repo
+- `docs/archive/` — read-only history: decision log, changelog, Spec 001, OpenSpec specs and changes
+- `GLOSSARY.md` — domain terms
 - `local/` — local trial setup (Docker Compose), superseded by the Helm chart
-- `DECISIONS.md` — decision log (why)
-- `CHANGELOG.md` — change log (what was done)
 
 ## Related
 
