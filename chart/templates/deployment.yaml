@@ -154,7 +154,7 @@ spec:
           ports:
             - name: gateway
               containerPort: 8642
-            - name: dashboard
+            - name: webapp
               containerPort: 9119
           volumeMounts:
             - name: data
