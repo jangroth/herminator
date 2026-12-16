@@ -30,6 +30,12 @@ data:
           issuer: {{ .Values.oidc.issuer }}
           client_id: {{ .Values.oidc.clientId }}
           scopes: "openid profile email"
+    # Non-loopback bind engages the Dex sign-in gate (ADR-0001); nginx proxies this port.
+    webapp:
+      enabled: true
+      host: 0.0.0.0
+      port: 9119
+      public_url: {{ .Values.dashboard.publicUrl }}
 
   homekube-ca.crt: |
 {{ .Values.caCert | indent 4 }}

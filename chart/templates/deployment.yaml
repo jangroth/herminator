@@ -111,14 +111,6 @@ spec:
               value: "1000"
             - name: HERMES_GID
               value: "1000"
-            - name: HERMES_DASHBOARD
-              value: "1"
-            # Non-loopback bind engages the Dex OAuth gate; nginx
-            # remains the only externally exposed front door (ADR-0001 (dashboard auth via Dex behind nginx)).
-            - name: HERMES_DASHBOARD_HOST
-              value: "0.0.0.0"
-            - name: HERMES_DASHBOARD_PORT
-              value: "9119"
             - name: API_SERVER_ENABLED
               value: "true"
             - name: API_SERVER_HOST
