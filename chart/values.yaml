@@ -117,7 +117,7 @@ stateExport:
   # Globs over top-level names; "*" also matches a leading ".".
   ignore:
     - reason: credentials and tokens
-      patterns: [.env, auth.json, shared, pairing, log_hash_salt, webapp, gateway-connections.json]
+      patterns: [.env, auth.json, shared, pairing, log_hash_salt, webapp, gateway-connections.json, cloud_install_accounts.json]
     - reason: CLI input history; may hold pasted secrets
       patterns: [.hermes_history, tui-pending-inputs]
     - reason: conversation transcripts and runtime databases
