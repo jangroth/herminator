@@ -125,7 +125,8 @@ def cron(src):
 
 
 def previous_rows(readme):
-    """Rows of the previous Overview table, or [] if it's missing or garbled."""
+    """Rows of the previous Overview table, or [] if it's missing or garbled.
+    Hermes cells lose any "@digest", and a row equal to the next-older one is dropped."""
     lines = readme.splitlines()
     try:
         start = lines.index(HEADER)
@@ -140,6 +141,9 @@ def previous_rows(readme):
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) != len(COLUMNS):
             return []
+        cells[1] = cells[1].split("@")[0]
+        if rows and rows[-1][1:] == cells[1:]:
+            rows.pop()
         rows.append(cells)
     return rows
 
