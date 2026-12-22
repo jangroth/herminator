@@ -86,9 +86,16 @@ find "$WORK" -type l ! -path "$WORK/.git/*" -print -delete
 
 git -C "$WORK" add -A
 if ! git -C "$WORK" diff --cached --quiet; then
+  # Scan a copy of the staged files: fs on $WORK would also read .git.
+  SCAN=$(dirname "$WORK")/scan
+  rm -rf "$SCAN" && mkdir -p "$SCAN"
+  git -C "$WORK" diff --cached --name-only -z --diff-filter=d |
+    git -C "$WORK" checkout-index -z --stdin --prefix="$SCAN/"
   rc=0
-  (cd "$WORK" && "$BETTERLEAKS" git --staged --no-banner --no-color --redact \
-    --ignore-gitleaks-allow --exit-code 3 -v .) || rc=$?
+  # No -v: it is --validate, which sends findings to their providers.
+  "$BETTERLEAKS" fs --no-banner --no-color --redact --no-allow-signatures \
+    --exit-code 3 "$SCAN" || rc=$?
+  rm -rf "$SCAN"
   case $rc in
     0) ;;
     3) log "secret scan reported findings; not committing"; exit 3 ;;
