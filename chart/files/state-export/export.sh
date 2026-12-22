@@ -92,7 +92,6 @@ if ! git -C "$WORK" diff --cached --quiet; then
   git -C "$WORK" diff --cached --name-only -z --diff-filter=d |
     git -C "$WORK" checkout-index -z --stdin --prefix="$SCAN/"
   rc=0
-  # No -v: it is --validate, which sends findings to their providers.
   "$BETTERLEAKS" fs --no-banner --no-color --redact --no-allow-signatures \
     --exit-code 3 "$SCAN" || rc=$?
   rm -rf "$SCAN"
